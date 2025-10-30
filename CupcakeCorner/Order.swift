@@ -36,13 +36,29 @@ class Order: Codable {
     var addExtraFrosting = false
     var addExtraSprinkles = false
     
-    var name = ""
-    var streetAddress = ""
-    var city = ""
-    var postalCode = ""
+    var name: String {
+        didSet {
+            UserDefaults.standard.set(name, forKey: "name")
+        }
+    }
+    var streetAddress: String {
+        didSet {
+            UserDefaults.standard.set(streetAddress, forKey: "streetAddress")
+        }
+    }
+    var city: String {
+        didSet {
+            UserDefaults.standard.set(city, forKey: "city")
+        }
+    }
+    var postalCode: String {
+        didSet {
+            UserDefaults.standard.set(postalCode, forKey: "postalCode")
+        }
+    }
     
     var hasValidAddress: Bool {
-        if name.isEmpty || streetAddress.isEmpty || city.isEmpty || postalCode.isEmpty {
+        if name.isReallyEmpty || streetAddress.isReallyEmpty || city.isReallyEmpty || postalCode.isReallyEmpty {
             return false
         }
         
@@ -67,5 +83,12 @@ class Order: Codable {
         }
 
         return cost
+    }
+    
+    init() {
+        name = UserDefaults.standard.string(forKey: "name") ?? ""
+        streetAddress = UserDefaults.standard.string(forKey: "streetAddress") ?? ""
+        city = UserDefaults.standard.string(forKey: "city") ?? ""
+        postalCode = UserDefaults.standard.string(forKey: "postalCode") ?? ""
     }
 }
